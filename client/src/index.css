@@ -1,0 +1,154 @@
+/* ── Google Fonts — MUST be first ───────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base ───────────────────────────────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply font-sans bg-gray-50 text-gray-900 dark:bg-dark-950 dark:text-gray-100;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  ::-webkit-scrollbar        { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track  { @apply bg-gray-100 dark:bg-dark-800; }
+  ::-webkit-scrollbar-thumb  { @apply bg-primary-400 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-primary-500; }
+
+  ::selection { @apply bg-primary-200 text-primary-900; }
+}
+
+/* ── Components ─────────────────────────────────────────────────────────────── */
+@layer components {
+
+  /* Glass */
+  .glass {
+    @apply bg-white/70 dark:bg-dark-800/70 backdrop-blur-md border border-white/20 dark:border-dark-700/50;
+  }
+  .glass-strong {
+    @apply bg-white/90 dark:bg-dark-800/90 backdrop-blur-xl border border-white/30 dark:border-dark-700/60;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary-500 to-secondary-500 bg-clip-text text-transparent;
+  }
+  .gradient-text-green {
+    @apply bg-gradient-to-r from-accent-500 to-primary-500 bg-clip-text text-transparent;
+  }
+
+  /* Gradient backgrounds */
+  .gradient-bg       { @apply bg-gradient-to-br from-primary-500 to-secondary-600; }
+  .gradient-bg-subtle { @apply bg-gradient-to-br from-primary-50 to-secondary-50 dark:from-dark-900 dark:to-dark-800; }
+
+  /* ── Buttons ── */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-medium
+           transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2
+           disabled:opacity-50 disabled:cursor-not-allowed select-none cursor-pointer;
+  }
+  .btn-primary {
+    @apply btn bg-gradient-to-r from-primary-500 to-primary-600 text-white
+           hover:from-primary-600 hover:to-primary-700 focus:ring-primary-500
+           shadow-md hover:shadow-lg active:scale-[0.98];
+  }
+  .btn-secondary {
+    @apply btn bg-white dark:bg-dark-800 text-gray-700 dark:text-gray-200
+           border border-gray-200 dark:border-dark-600
+           hover:bg-gray-50 dark:hover:bg-dark-700 focus:ring-gray-300;
+  }
+  .btn-danger {
+    @apply btn bg-gradient-to-r from-red-500 to-red-600 text-white
+           hover:from-red-600 hover:to-red-700 focus:ring-red-500 shadow-md hover:shadow-lg;
+  }
+  .btn-ghost {
+    @apply btn text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-dark-700
+           focus:ring-gray-300;
+  }
+  .btn-icon { @apply btn p-2 rounded-lg; }
+  .btn-lg   { @apply text-base px-6 py-3; }
+  .btn-sm   { @apply text-sm px-3 py-1.5; }
+  .btn-xs   { @apply text-xs px-2 py-1; }
+
+  /* ── Inputs ── */
+  .input {
+    @apply w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-dark-600
+           bg-white dark:bg-dark-800 text-gray-900 dark:text-gray-100
+           placeholder-gray-400 dark:placeholder-gray-500
+           focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent
+           transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .input-error { @apply !border-red-400 focus:!ring-red-400; }
+
+  /* ── Cards ── */
+  .card {
+    @apply bg-white dark:bg-dark-800 rounded-2xl shadow-card border border-gray-100 dark:border-dark-700
+           transition-all duration-200;
+  }
+  .card-hover  { @apply card hover:shadow-card-lg hover:-translate-y-0.5; }
+  .card-glass  { @apply glass rounded-2xl shadow-glass; }
+
+  /* ── Badges ── */
+  .badge         { @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium; }
+  .badge-primary { @apply badge bg-primary-100 text-primary-700 dark:bg-primary-900/30 dark:text-primary-300; }
+  .badge-success { @apply badge bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300; }
+  .badge-warning { @apply badge bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-300; }
+  .badge-danger  { @apply badge bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300; }
+  .badge-info    { @apply badge bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300; }
+  .badge-purple  { @apply badge bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300; }
+
+  /* ── Sidebar ── */
+  .sidebar-link {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium
+           text-gray-600 dark:text-gray-400 hover:bg-primary-50 hover:text-primary-600
+           dark:hover:bg-primary-900/20 dark:hover:text-primary-400
+           transition-all duration-150;
+  }
+  .sidebar-link-active {
+    @apply bg-primary-50 text-primary-600 dark:bg-primary-900/30 dark:text-primary-400;
+  }
+
+  /* ── Progress ── */
+  .progress-bar  { @apply h-2 rounded-full bg-gray-100 dark:bg-dark-700 overflow-hidden; }
+  .progress-fill { @apply h-full rounded-full bg-gradient-to-r from-primary-500 to-secondary-500 transition-all duration-700; }
+
+  /* ── Skeleton ── */
+  .skeleton { @apply bg-gray-200 dark:bg-dark-700 animate-pulse rounded-lg; }
+
+  /* ── Misc ── */
+  .divider { @apply border-t border-gray-100 dark:border-dark-700; }
+  .tag     { @apply inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium bg-gray-100 text-gray-700 dark:bg-dark-700 dark:text-gray-300; }
+
+  /* ── Steps ── */
+  .step-dot          { @apply w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold border-2 transition-all duration-200; }
+  .step-dot-active   { @apply border-primary-500 bg-primary-500 text-white; }
+  .step-dot-complete { @apply border-accent-500 bg-accent-500 text-white; }
+  .step-dot-inactive { @apply border-gray-300 dark:border-dark-600 text-gray-400 dark:text-gray-500; }
+}
+
+/* ── Utilities ──────────────────────────────────────────────────────────────── */
+@layer utilities {
+  .scrollbar-hide              { scrollbar-width: none; }
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+
+  .glassmorphism {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+}

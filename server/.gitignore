@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Build files
+dist/
+client/dist/
+server/dist/
+
+# Vite
+.vite/
+
+# Environment
+.env
+server/.env
+client/.env
+
+# Logs
+*.log
